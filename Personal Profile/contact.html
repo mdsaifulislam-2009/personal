@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="./photos/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@200..700&display=swap"
+        rel="stylesheet">
+    <title>Loading....</title>
+</head>
+
+<body>
+    <div style="background-color: black;">
+        <nav>
+            <a href="index.html" style="text-decoration: none;"><img src="photos/logo.png" class="logo" alt="LOGO">
+                <span class="logo-name"> MR Saiful
+                    Islam </span></a>
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#">About ▾</a>
+                    <div class="dropdown">
+                        <a href="education.html">Education</a>
+                        <a href="certificat.html">Certificates</a>
+                        <a href="faq.html">Faq</a>
+                    </div>
+                </li>
+                <li><a href="#">Pages ▾</a>
+                    <div class="dropdown">
+                        <a href="service.html">Service Details</a>
+                        <a href="portfolio.html">Portfolio Details</a>
+                        <a href="blog.html">Blog Details</a>
+                        <a href="404.html">404</a>
+                    </div>
+                </li>
+                <li><a href="contact.html">Contact Me</a></li>
+            </ul>
+        </nav>
+        <hr>
+        <div class="blog-content">
+            <h1>Contact Me</h1>
+            <div><a style="text-decoration: none; color: #868283;" href="index.html">Home</a>
+                <span style="color: white;"> <i class="fa-solid fa-angle-right"></i>
+                    Contact Me</span>
+            </div>
+        </div>
+    </div>
+
+    <section id="contactme" class="bg-animated">
+        <div class="row">
+            <h3 class="mt-3 mb-3 idea">Contact With SaiFul.</h3>
+            <div class="col-md-6 ">
+                <div class="contact-box">
+                    <h3>💌 Get In Touch</h3>
+
+                    <!-- Formspree Form -->
+                    <form id="contactForm" action="https://formspree.io/f/mqayybgk" method="POST">
+                        <div class="mb-3">
+                            <input type="text" class="form-control" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" name="_replyto" placeholder="Email Address"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" name="message" rows="4" placeholder="Your Message..."
+                                required></textarea>
+                        </div>
+                        <button type="submit" class="btn-send w-100">Send Message</button>
+                        <p id="status">Message sent successfully!</p>
+                    </form>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d2860.560341833928!2d91.87405870228794!3d24.8880140649459!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2s!5e1!3m2!1sen!2sbd!4v1760202296626!5m2!1sen!2sbd"
+                    width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+
+    </section>
+
+    <!--Footer-->
+    <div class="Fotter bg-dark" style="color: white;">
+        <div class="footer-name">
+            <img src="photos/logo.png" alt=""> MR Saiful Islam
+        </div>
+        <div class="footer-link">
+            <a href="education.html">ABOUT ME</a>
+            <a href="service.html">SERVICE</a>
+            <a href="certificat.html">CERTIFICATES</a>
+            <a href="contact.html">CONTACT US</a>
+        </div>
+        <div class="footer-sosal-link">
+            <li>
+                <i class="fa-brands fa-facebook-f"></i> FACEBOOK
+
+                <i class="fa-brands fa-twitter"></i> Twitter
+
+                <i class="fa-brands fa-linkedin-in"></i> Linkedin
+            </li>
+        </div>
+
+        <div class="container">
+            <hr>
+            <div class="footer-main">
+                <p>Copyright © <span>Saiful</span></p>
+                <ul>
+                    <li><a href="contact.html">Terms & Conditions</a></li>
+                    <li><a href="contact.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById("contactForm");
+            const btn = document.querySelector(".btn-send");
+            const status = document.getElementById("status");
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault(); // 🚫 stop redirect
+
+                btn.classList.add("loading");
+
+                const formData = new FormData(form);
+
+                try {
+                    const response = await fetch(form.action, {
+                        method: form.method,
+                        body: formData,
+                        headers: { "Accept": "application/json" },
+                    });
+
+                    btn.classList.remove("loading");
+
+                    if (response.ok) {
+                        btn.classList.add("success");
+                        status.textContent = "✅ Message sent successfully!";
+                        status.style.display = "block";
+                        form.reset();
+
+                        setTimeout(() => {
+                            btn.classList.remove("success");
+                            status.style.display = "none";
+                        }, 3000);
+                    } else {
+                        throw new Error("Network response was not ok");
+                    }
+                } catch (error) {
+                    btn.classList.remove("loading");
+                    status.textContent = "❌ Failed to send. Try again!";
+                    status.style.display = "block";
+                }
+            });
+        });
+    </script>
+
+    <script src="style.js"></script>
+</body>
+
+</html>
